@@ -1,6 +1,6 @@
 # Agent maintenance skills
 
-[![Installs on skills.sh](https://www.skills.sh/b/simciudev/skills)](https://skills.sh/simciudev/skills)
+[![10 skills on skills.sh](https://img.shields.io/badge/skills.sh-10%20skills-171717?style=flat)](https://skills.sh/simciudev/skills)
 
 Ten [Agent Skills](https://agentskills.io) for finding out where engineering time goes. Measure slow builds, trace agent delays, or turn a recurring mistake into a regression test.
 
@@ -51,9 +51,13 @@ Then ask your agent to try it.
 
 ## Combine skills
 
-**Slow agent sessions** ? Start with tool-call-audit to identify the longest waits. If builds slow down when several agents run together, use agent-compute-audit to test different worker counts.
+**Slow agent sessions**
 
-**Slow CI** ? Start with ci-speedup. If tests dominate the critical path, use test-suite-trim to check which cases catch real regressions.
+Start with tool-call-audit to identify the longest waits. If builds slow down when several agents run together, use agent-compute-audit to test different worker counts.
+
+**Slow CI**
+
+Start with ci-speedup. If tests dominate the critical path, use test-suite-trim to check which cases catch real regressions.
 
 > [!NOTE]
 > The skills default to a report unless you authorize changes. They use your agent's existing tools and permissions. Keep raw session history private and review findings before sharing them.
