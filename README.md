@@ -1,40 +1,61 @@
 # Agent maintenance skills
 
-Ten independent [Agent Skills](https://agentskills.io) for investigating slow workflows, improving reliability and cleaning up a repository. Inspired by [Theo's](https://x.com/theo) engineering prompts. Written for use with the [skills CLI](https://skills.sh).
+[![Installs on skills.sh](https://www.skills.sh/b/simciudev/skills)](https://skills.sh/simciudev/skills)
 
-## Install
+Ten [Agent Skills](https://agentskills.io) for finding out where engineering time goes. Measure slow builds, trace agent delays, or turn a recurring mistake into a regression test.
 
-Browse the collection, install one skill, or open the interactive installer.
+## Quick start
 
-```sh
-npx skills add simciudev/skills --list
-npx skills add simciudev/skills --skill ci-speedup
+Choose skills interactively with the [skills CLI](https://skills.sh).
+
+~~~sh
 npx skills add simciudev/skills
-```
+~~~
 
-## Choose a workflow
+To install just the CI workflow, run this instead.
 
-| Skill | When to use it |
-| --- | --- |
-| [agent-history-retention](skills/agent-history-retention/SKILL.md) | Audit coding agent history retention across machines and configure a minimum retention window when requested. |
-| [agent-compute-audit](skills/agent-compute-audit/SKILL.md) | Find CPU, RAM and worker contention in coding agent sessions and tune local builds, tests and parallel workflows. |
-| [tool-call-audit](skills/tool-call-audit/SKILL.md) | Measure coding agent tool wait times from traces, identify repeated calls and test opportunities for tenfold speedups. |
-| [runtime-win-hunt](skills/runtime-win-hunt/SKILL.md) | Profile application runtime across startup, rendering, network, storage and background work to find and verify large speedups. |
-| [agent-history-evals](skills/agent-history-evals/SKILL.md) | Turn recurring coding agent failures in local session history into reproducible, editable regression evaluations. |
-| [slop-audit](skills/slop-audit/SKILL.md) | Perform a read-only, file-by-file audit of redundant code, vacuous tests, needless abstractions and misleading comments. |
-| [app-cost-audit](skills/app-cost-audit/SKILL.md) | Investigate infrastructure spend and user latency from database queries, payloads, caches, logging and background jobs. |
-| [backlog-triage](skills/backlog-triage/SKILL.md) | Review all open GitHub issues and pull requests against current code and history, then prepare an approval-gated closure batch. |
-| [test-suite-trim](skills/test-suite-trim/SKILL.md) | Identify low-value or flaky tests using repeated runs, historical regression evidence and mutation checks before trimming a suite. |
-| [ci-speedup](skills/ci-speedup/SKILL.md) | Benchmark and accelerate CI workflows by reducing critical-path time and billed runner usage while preserving required checks. |
+~~~sh
+npx skills add simciudev/skills --skill ci-speedup
+~~~
 
-## Try it
+Then ask your agent to try it.
 
-> Use tool-call-audit on the last week of sessions for this repo. Show the top three sources of blocked time. Keep raw logs local.
+> Use ci-speedup to find the slowest path through our pull request checks. Compare cold and warm builds. Limit experiments to 20 runner minutes and report findings only.
 
-> Use ci-speedup to compare cold and warm builds. You have 20 runner minutes for experiments. Report findings only.
+## Pick a skill
 
-> Use slop-audit on packages/editor. Show me which wrappers are public contracts and which can safely go.
+### Agent workflows
 
-Start with retention if your agents regularly lose history. Use compute and tool traces to decide where to optimize. Turn recurring mistakes into evals before changing instructions.
+| Problem | Skill | What you get |
+| --- | --- | --- |
+| Sessions disappear too soon | [agent-history-retention](skills/agent-history-retention/SKILL.md) | Retention settings and gaps across machines, with a six-month target |
+| Parallel agents slow each other down | [agent-compute-audit](skills/agent-compute-audit/SKILL.md) | A worker count tested against CPU and memory limits |
+| Agents spend too long waiting | [tool-call-audit](skills/tool-call-audit/SKILL.md) | A breakdown of delays that accounts for overlapping calls |
+| Agents repeat mistakes | [agent-history-evals](skills/agent-history-evals/SKILL.md) | Editable cases to replay failures and compare fixes |
 
-These skills provide instructions. They do not bundle credentials, launch background services or grant access. Available evidence depends on your agent, connected tools and permissions. Specify the repository, time window, budget and whether you want a report, patch or PR. Review sensitive findings privately before publishing.
+### Performance and cost
+
+| Problem | Skill | What you get |
+| --- | --- | --- |
+| Users wait for the app to respond | [runtime-win-hunt](skills/runtime-win-hunt/SKILL.md) | Profiles and before-and-after timings for real user journeys |
+| Infrastructure bills keep growing | [app-cost-audit](skills/app-cost-audit/SKILL.md) | Cost drivers by route or job and estimated monthly savings |
+| Pull requests wait on CI | [ci-speedup](skills/ci-speedup/SKILL.md) | Changes ranked by time saved, runner cost and risk |
+
+### Repository cleanup
+
+| Problem | Skill | What you get |
+| --- | --- | --- |
+| Redundant code piles up | [slop-audit](skills/slop-audit/SKILL.md) | A read-only review with line counts and reasons to keep or remove code |
+| Old issues and PRs obscure active work | [backlog-triage](skills/backlog-triage/SKILL.md) | A proposed closure list for your approval |
+| Tests take longer but catch fewer bugs | [test-suite-trim](skills/test-suite-trim/SKILL.md) | Evidence for which tests to keep, simplify or remove |
+
+## Combine skills
+
+**Slow agent sessions** ? Start with tool-call-audit to identify the longest waits. If builds slow down when several agents run together, use agent-compute-audit to test different worker counts.
+
+**Slow CI** ? Start with ci-speedup. If tests dominate the critical path, use test-suite-trim to check which cases catch real regressions.
+
+> [!NOTE]
+> The skills default to a report unless you authorize changes. They use your agent's existing tools and permissions. Keep raw session history private and review findings before sharing them.
+
+Inspired by [Theo's](https://x.com/theo) engineering prompts.
